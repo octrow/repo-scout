@@ -8,7 +8,7 @@ requires-python = ">=3.11"
 dependencies = [
     "emoji>=2.16.0",
     "fastembed>=0.9.0",
-    "nicegui>=4.0.0,<5",
+    "nicegui>=4.1.0,<5",
     "numpy>=2.4.6",
 ]
 
@@ -20,7 +20,7 @@ dev = [
     "pytest",
     "pytest-asyncio",
     "ruff>=0.17.6",
-    "ty==0.0.108",
+    "ty==0.0.113",
 ]
 
 [build-system]
