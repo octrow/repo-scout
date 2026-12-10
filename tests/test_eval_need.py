@@ -28,7 +28,7 @@ def test_need_present_and_leak_free(path):
     assert len(need) <= MAX_NEED_LEN
     for item in data["expected"]:
         full = item["repo"]
-        owner, _, part = full.partition("/")
+        _, _, part = full.partition("/")
         assert not _hits(need, full), f"need leaks {full}"
         if len(part) >= MIN_PART_LEN and part.lower() not in GENERIC_PARTS:
             assert not _hits(need, part), f"need leaks {part}"
