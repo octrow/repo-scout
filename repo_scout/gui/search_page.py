@@ -152,17 +152,16 @@ def _fields(form: SearchForm) -> None:
 
 def _advanced(form: SearchForm) -> None:
     defaults = sf.default_state()
-    with ui.expansion(t("Advanced")).classes("w-full"):
-        with layout.grid():
-            for key, label in NUMBER_LABELS.items():
-                form.add(
-                    key,
-                    ui.number(t(label), value=defaults[key], min=0)
-                    .props("outlined dense stack-label")
-                    .classes("ic-span-4 w-full"),
-                )
-            for key, label in FLAG_LABELS.items():
-                form.add(key, ui.checkbox(t(label), value=defaults[key]).classes("ic-span-6"))
+    with ui.expansion(t("Advanced")).classes("w-full"), layout.grid():
+        for key, label in NUMBER_LABELS.items():
+            form.add(
+                key,
+                ui.number(t(label), value=defaults[key], min=0)
+                .props("outlined dense stack-label")
+                .classes("ic-span-4 w-full"),
+            )
+        for key, label in FLAG_LABELS.items():
+            form.add(key, ui.checkbox(t(label), value=defaults[key]).classes("ic-span-6"))
 
 
 def _paste_dialog(form: SearchForm) -> ui.dialog:
