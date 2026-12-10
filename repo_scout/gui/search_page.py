@@ -250,7 +250,7 @@ def search(draft: str | None = None) -> None:
                     ui.button(
                         icon="content_copy",
                         on_click=lambda: (
-                            ui.clipboard.write((sf.command_text(form.state()) or "")),
+                            ui.clipboard.write(sf.command_text(form.state()) or ""),
                             ui.notify(tr("copied")),
                         ),
                     ).props(f'flat round dense aria-label="{t("Copy")}"').classes("shrink-0").tooltip(t("Copy"))
