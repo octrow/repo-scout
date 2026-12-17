@@ -1,5 +1,5 @@
 import asyncio
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta, UTC
 
 import pytest
 
@@ -103,7 +103,7 @@ def test_runstate_defaults():
     assert state.started_at is None
     assert state.finished_at is None
     assert state.cancelled is False
-    assert state.created_at.tzinfo is timezone.utc
+    assert state.created_at.tzinfo is UTC
 
 
 def test_slots_is_lazy_singleton_until_reset():
@@ -344,7 +344,7 @@ def test_lifecycle_cancelled_flag_set_in_queue_skips_spawn(monkeypatch):
 
 
 def test_lifecycle_already_cancelled_status_keeps_finished_at(monkeypatch):
-    stamp = datetime(2020, 1, 1, tzinfo=timezone.utc)
+    stamp = datetime(2020, 1, 1, tzinfo=UTC)
     state = make_state(status=CANCELLED, finished_at=stamp)
     calls = patch_exec(monkeypatch, process=FakeProcess())
     asyncio.run(run_pool._run_lifecycle(state, None, None))
@@ -534,7 +534,7 @@ def test_run_duration_empty_when_not_started():
 
 
 def test_run_duration_formats_minutes_and_seconds():
-    start = datetime(2024, 1, 1, tzinfo=timezone.utc)
+    start = datetime(2024, 1, 1, tzinfo=UTC)
     state = RunState(run_id="a", argv=[], started_at=start, finished_at=start + timedelta(seconds=65))
     assert run_pool.run_duration(state) == "1:05"
     state.finished_at = start + timedelta(seconds=5)
@@ -544,14 +544,14 @@ def test_run_duration_formats_minutes_and_seconds():
 
 
 def test_run_duration_uses_now_while_running(monkeypatch):
-    start = datetime(2024, 1, 1, tzinfo=timezone.utc)
+    start = datetime(2024, 1, 1, tzinfo=UTC)
     monkeypatch.setattr(run_pool, "_now", lambda: start + timedelta(seconds=125))
     state = RunState(run_id="a", argv=[], started_at=start)
     assert run_pool.run_duration(state) == "2:05"
 
 
 def test_run_duration_clamps_negative_to_zero():
-    start = datetime(2024, 1, 1, tzinfo=timezone.utc)
+    start = datetime(2024, 1, 1, tzinfo=UTC)
     state = RunState(run_id="a", argv=[], started_at=start, finished_at=start - timedelta(seconds=10))
     assert run_pool.run_duration(state) == "0:00"
 
