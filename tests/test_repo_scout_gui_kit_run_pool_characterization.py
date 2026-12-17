@@ -217,7 +217,7 @@ def test_submit_prunes_oldest_finished_but_keeps_pending():
     finished = [s for s in run_pool.RUNS.values() if s.status == DONE]
     assert state is not None
     assert len(finished) == FINISHED_HISTORY_LIMIT
-    assert [s.run_id for s in finished][0] == "d05"
+    assert finished[0].run_id == "d05"
     assert "pending" in run_pool.RUNS
     assert state.run_id in run_pool.RUNS
 
