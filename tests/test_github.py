@@ -234,7 +234,7 @@ def test_missing_gh_is_a_github_error(monkeypatch):
         raise FileNotFoundError(2, "No such file or directory", "gh")
 
     monkeypatch.setattr(subprocess, "run", no_gh)
-    with pytest.raises(github.GitHubError, match="cli.github.com"):
+    with pytest.raises(github.GitHubError, match=r"cli\.github\.com"):
         github.search("q", 5)
     from repo_scout import stars
 
