@@ -175,7 +175,7 @@ separately and never in the table. After printing, the run, dropped rows include
 
 Module: repo_scout/llm.py::draft, repo_scout/llm.py::parse_draft
 
-Need (cut to 2000 chars) → Task description (≤600 chars), up to 10 queries, up to 10 regexes (nested
+Need (over 2000 chars is refused before any request) → Task description (≤600 chars), up to 10 queries, up to 10 regexes (nested
 quantifiers rejected) through an OpenAI-compatible API. JSON is taken from a fenced block or the first
 decodable object; one retry on a reply that fails validation; HTTP errors or a reply without `choices`
 raise at once. Without a key: off. In the GUI the button shows only with the key and

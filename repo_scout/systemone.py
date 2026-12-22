@@ -21,7 +21,8 @@ MAX_TEXT = 1000  # chars of name/description/topics/README per candidate
 TIMEOUT_S = 60
 QUESTION = (
     "Could `repo` serve as the base for the `task` in the state, so the user builds on it "
-    "instead of writing their own? Judge from its description and README."
+    "instead of writing their own? `repo` holds the name, description, topics and only the beginning of the README "
+    "(cut at 1000 characters): do not count a feature as missing because the text stops before it."
 )
 
 

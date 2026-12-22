@@ -37,9 +37,13 @@ Rules:
 - task: English, 1-3 sentences, what the user needs to find (this text is used for semantic similarity).
 - queries: 4-8 GitHub search queries: synonyms and English terms, `language:` and `topic:` qualifiers,
   `in:readme` where useful. Never use `stars:` (few stars is not a reason to drop a repo). Each query is short.
-- lang: programming language the user requires, else null.
-- must / exclude: optional Python regexes (case-insensitive) searched in README, topics and description:
-  must = words every result needs, exclude = words that rule a result out. Empty lists if unsure."""
+- lang: only if the need itself names a programming language, else null. Repos in any other language are dropped.
+- must / exclude: Python regexes (case-insensitive) searched in README, name, topics and description.
+  A repo is dropped if ANY must regex is missing or ANY exclude regex is found, so a good repo that words it
+  differently is lost. Default to empty lists. Use must only for a proper name the need depends on (a site,
+  a product), with all its spellings in one regex: "kaspi|ozon|olx".
+Limits: task under 600 characters; each query and regex under 256; at most 5 AND/OR/NOT per query;
+at most 10 regexes per list; no nested quantifiers like (\\w+\\s?)+."""
 
 last_stats: dict = {}  # tokens and seconds of last draft() (from snapshot in replay)
 
@@ -323,10 +327,12 @@ def draft(need: str) -> Draft:
     need = need.strip()
     if not need:
         raise LLMError("Describe what you are looking for")
+    if len(need) > MAX_NEED_CHARS:
+        raise LLMError(f"Shorten the need to {MAX_NEED_CHARS} characters")
     last_stats.clear()
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT},
-        {"role": "user", "content": f"Need:\n{need[:MAX_NEED_CHARS]}"},
+        {"role": "user", "content": f"Need:\n{need}"},
     ]
     pending: list = []  # queued snapshots: written only after successful validation
     for attempt in (1, 2):

@@ -7,6 +7,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); ver
 ## [Unreleased]
 
 ### Fixed
+- LLM draft: the prompt says that `must`, `exclude` and `lang` drop repos, and names the limits. A need over 2000 characters is refused instead of being cut silently.
+- Agent skill names the `burst★` flag as the CLI prints it.
 - Agent skill: the verdict formats match what the CLI accepts (`→ Study`, `drop`, `doubt`), and the path to the triage guide works from any project.
 
 ## [0.1.15] - 2026-11-05

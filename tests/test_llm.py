@@ -348,3 +348,9 @@ def test_strings_rejects(data, message):
     with pytest.raises(ValueError) as e:
         llm._strings(data, "k", 2, 5)
     assert str(e.value) == message
+
+
+def test_too_long_need_is_refused_before_any_request(monkeypatch):
+    monkeypatch.setattr(llm, "_post", lambda messages: pytest.fail("must not call"))
+    with pytest.raises(llm.LLMError, match="Shorten"):
+        llm.draft("x" * (llm.MAX_NEED_CHARS + 1))
