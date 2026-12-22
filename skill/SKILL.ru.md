@@ -10,7 +10,7 @@ description: >
 
 # repo-scout
 
-Методика: `docs/repo-triage.md` (стоп-правила, флаги, баллы, Шаги 1–3, формат результата). Прочитай её перед началом.
+Методика: `../docs/repo-triage.ru.md` от настоящей папки скилла (раскрой симлинк) или [на GitHub](https://github.com/octrow/repo-scout/blob/main/docs/repo-triage.ru.md): стоп-правила, флаги, баллы, Шаги 1–3, формат результата. Прочитай её перед началом. `docs/repo-triage.md` в проекте пользователя — другой файл: там только оси этого проекта.
 Команда `repo-scout` делает Шаг 1 механически: поиск, стоп-правила, флаги, общие баллы (свежесть + популярность).
 
 ## Порядок
@@ -29,6 +29,6 @@ description: >
 6. **Результат.** Строки-сводки в формате методички (`триаж: шаг 1 · близ 0.81 · баллы … · флаги: … · вердикт: …`). Детали Шагов 2–3 — в `<проект>/docs/analogs/<repo>.md`.
 7. **Вердикты.** После Осмотра или Разбора запиши в Индекс (`~/.local/share/repo-scout/index.db`, `$REPO_SCOUT_INDEX`):
    ```bash
-   repo-scout verdict owner/repo "→ Deep dive (how the window is hidden from screen share)" --project linux-coding --task "interview assistant"
+   repo-scout verdict owner/repo "→ Study (how the window is hidden from screen share)" --project linux-coding --task "interview assistant"
    ```
-   Формы: `→ Inspect`, `→ Deep dive (<goal>)`, `discard (<reason>)`, `unclear (<what to clarify>)`. Вердикт никого не скрывает, только показывается при следующих поисках.
+   Формы (другие CLI не примет): `→ Inspect`, `→ Study (<goal>)`, `drop (<reason>)`, `doubt (<what to clarify>)`. Вердикт никого не скрывает, только показывается при следующих поисках.

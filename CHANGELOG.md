@@ -6,6 +6,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); ver
 
 ## [Unreleased]
 
+### Fixed
+- Agent skill: the verdict formats match what the CLI accepts (`→ Study`, `drop`, `doubt`), and the path to the triage guide works from any project.
+
 ## [0.1.15] - 2026-11-05
 
 ### Changed

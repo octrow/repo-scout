@@ -10,7 +10,7 @@ description: >
 
 # repo-scout
 
-Methodology: `docs/repo-triage.md` (stop rules, flags, scores, Steps 1–3, output format). Read it before starting.
+Methodology: `../docs/repo-triage.md` from this skill's real folder (resolve symlinks), or [on GitHub](https://github.com/octrow/repo-scout/blob/main/docs/repo-triage.md): stop rules, flags, scores, Steps 1–3, output format. Read it before starting. A `docs/repo-triage.md` in the user's project is a different file: it holds only that project's axes.
 The `repo-scout` CLI command performs Step 1 mechanically: search, stop rules, flags, and aggregate scores (freshness + popularity).
 
 ## Workflow
@@ -25,10 +25,10 @@ The `repo-scout` CLI command performs Step 1 mechanically: search, stop rules, f
 3. **Round two and the Index trigger automatically.** From the top-10 `topics`, up to 5 `topic:<slug>` queries are built (`--round2-k`, `--no-round2`; used topics are logged to stderr), and closest entries from the local Index are added (`--from-index N`, 50).
    The `spike★ N% early` flag (share of the first ~1000★ in burst days; REST stars history for top-10 with ≥50★; `--stars-k`, `--no-stars-check`) is a measurement: purchased stars and viral launches look identical; check the star history chart during Inspection, do not treat as an automatic discard.
 4. **Project axes.** For candidates passing stop rules, add scores along project axes (platform, stack, features). Only read READMEs if required to decide: `gh api repos/OWNER/REPO/readme -H 'Accept: application/vnd.github.raw' | head -c 15000`, preferably grep for keywords.
-5. **Inspection** of top 3–7 per methodology: without cloning, within token budget. Clarify Deep dive objective with the user.
-6. **Result.** Summary lines following methodology format (`triage: step 1 · close 0.81 · scores … · flags: … · verdict: …`). Steps 2–3 details go into `<project>/docs/analogs/<repo>.md`.
-7. **Verdicts.** After Inspection or Deep dive, save verdict to the Index (`~/.local/share/repo-scout/index.db`, `$REPO_SCOUT_INDEX`):
+5. **Inspection** of top 3–7 per methodology: without cloning, within token budget. Clarify the Study goal with the user.
+6. **Result.** Summary lines following methodology format (`triage: step 1 · close 0.81 · score … · flags: … · verdict: …`). Details of Steps 2–3 go into `<project>/docs/analogs/<repo>.md`.
+7. **Verdicts.** After Inspection or Study, save verdict to the Index (`~/.local/share/repo-scout/index.db`, `$REPO_SCOUT_INDEX`):
    ```bash
-   repo-scout verdict owner/repo "→ Deep dive (how the window is hidden from screen share)" --project linux-coding --task "interview assistant"
+   repo-scout verdict owner/repo "→ Study (how the window is hidden from screen share)" --project linux-coding --task "interview assistant"
    ```
-   Formats: `→ Inspect`, `→ Deep dive (<goal>)`, `discard (<reason>)`, `unclear (<what to clarify>)`. A verdict never hides a repo, it is simply displayed in subsequent searches.
+   Formats (the CLI rejects anything else): `→ Inspect`, `→ Study (<goal>)`, `drop (<reason>)`, `doubt (<what to clarify>)`. A verdict never hides a repo, it is simply displayed in subsequent searches.
